@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="../ClinicalGrpcService/ClinicalGrpcService.Grpc/ClinicalGrpcService.Grpc.csproj" />
+  <Project Path="../PhysicianNotes/PhysicianNotes.Api/PhysicianNotes.Api.csproj" />
+  <Project Path="../PhysicianWorker/PhysicianWorker.Worker/PhysicianWorker.Worker.csproj" />
+  <Project Path="../RecordingGrpcService/RecordingGrpcService.Grpc/RecordingGrpcService.Grpc.csproj" />
+  <Project Path="../SpeechTranscriptService/SpeechTranscriptService.Worker/SpeechTranscriptService.Worker.csproj" />
+  <Project Path="../TranscriptService/TranscriptService.Worker/TranscriptService.Worker.csproj" />
+  <Project Path="../VoiceCaptureService/VoiceCaptureService.Api/VoiceCaptureService.Api.csproj" />
+  <Project Path="STT.AspireApp/STT.AspireApp.AppHost/STT.AspireApp.AppHost.csproj" />
+  <Project Path="STT.AspireApp/STT.AspireApp.ServiceDefaults/STT.AspireApp.ServiceDefaults.csproj" />
+</Solution>
