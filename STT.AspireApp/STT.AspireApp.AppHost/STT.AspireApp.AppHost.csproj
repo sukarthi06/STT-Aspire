@@ -10,9 +10,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="13.5.3" />
-    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.5.3" />
-    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.5.3" />
+    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="13.6.4" />
+    <PackageReference Include="Aspire.Hosting.DevTunnels" Version="13.6.4" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.6.4" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.6.4" />
   </ItemGroup>
 
   <ItemGroup>
@@ -20,7 +21,10 @@
     <ProjectReference Include="..\..\..\PhysicianNotes\PhysicianNotes.Api\PhysicianNotes.Api.csproj" />
     <ProjectReference Include="..\..\..\PhysicianWorker\PhysicianWorker.Worker\PhysicianWorker.Worker.csproj" />
     <ProjectReference Include="..\..\..\RecordingGrpcService\RecordingGrpcService.Grpc\RecordingGrpcService.Grpc.csproj" />
+    <ProjectReference Include="..\..\..\SpeakerService\SpeakerService.Worker\SpeakerService.Worker.csproj" />
     <ProjectReference Include="..\..\..\SpeechTranscriptService\SpeechTranscriptService.Worker\SpeechTranscriptService.Worker.csproj" />
+    <ProjectReference Include="..\..\..\STT-ApiGateway\Gateway.Api\Gateway.Api.csproj" />
+    <ProjectReference Include="..\..\..\STT-AuthService\AuthService.Api\AuthService.Api.csproj" />
     <ProjectReference Include="..\..\..\TranscriptService\TranscriptService.Worker\TranscriptService.Worker.csproj" />
     <ProjectReference Include="..\..\..\VoiceCaptureService\VoiceCaptureService.Api\VoiceCaptureService.Api.csproj" />
   </ItemGroup>
