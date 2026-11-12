@@ -3,6 +3,7 @@
   <Project Path="../PhysicianNotes/PhysicianNotes.Api/PhysicianNotes.Api.csproj" />
   <Project Path="../PhysicianWorker/PhysicianWorker.Worker/PhysicianWorker.Worker.csproj" />
   <Project Path="../RecordingGrpcService/RecordingGrpcService.Grpc/RecordingGrpcService.Grpc.csproj" />
+  <Project Path="../RecordingGrpcService/RecordingService.Api/RecordingService.Api.csproj" />
   <Project Path="../SpeakerService/SpeakerService.Worker/SpeakerService.Worker.csproj" />
   <Project Path="../SpeechTranscriptService/SpeechTranscriptService.Worker/SpeechTranscriptService.Worker.csproj" />
   <Project Path="../STT-ApiGateway/Gateway.Api/Gateway.Api.csproj" />

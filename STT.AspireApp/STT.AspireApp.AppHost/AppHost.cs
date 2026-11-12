@@ -7,8 +7,8 @@ var rabbitmq = builder.AddRabbitMQ("rabbitmq", rabbitMQUsername, rabbitMQPasswor
     .WithManagementPlugin()
     .WithEndpoint("tcp", e => e.Port = 5672);
 
-//var storageTunnel = builder.AddDevTunnel("storage-tunnel", tunnelId: "stt-aspire-storage")
-//    .WithAnonymousAccess();
+var storageTunnel = builder.AddDevTunnel("storage-tunnel", tunnelId: "stt-aspire-storage")
+    .WithAnonymousAccess();
 
 var storage = builder.AddAzureStorage("storage")
     .RunAsEmulator(azurite => azurite
@@ -17,7 +17,7 @@ var storage = builder.AddAzureStorage("storage")
 
 var blobs = storage.AddBlobs("blobs");
 
-//storageTunnel.WithReference(storage.GetEndpoint("blob"));
+storageTunnel.WithReference(storage.GetEndpoint("blob"));
 
 var postgres = builder.AddPostgres("postgres")
     .WithDataVolume();
@@ -29,6 +29,12 @@ var authDb = postgres.AddDatabase("AuthDb");
 var recordingGrpc = builder.AddProject<Projects.RecordingGrpcService_Grpc>("recordinggrpcservice")
     .WithReference(recordingDb)
     .WaitFor(recordingDb);
+
+var recordingApi = builder.AddProject<Projects.RecordingService_Api>("recordingapi")
+    .WithReference(recordingDb)
+    .WithEnvironment("Azure__StorageConnectionString", blobs)
+    .WaitFor(recordingGrpc)
+    .WaitFor(blobs);
 
 var clinicalGrpc = builder.AddProject<Projects.ClinicalGrpcService_Grpc>("clinicalgrpcservice")
     .WithReference(clinicalDocumentationDb)
@@ -69,23 +75,20 @@ var speechTranscriptWorker = builder.AddProject<Projects.SpeechTranscriptService
     .WaitFor(recordingGrpc)
     .WaitFor(blobs);
 
-//var diarizationGrpcApiKey = builder.AddParameter("diarization-grpc-apikey", secret: true);
-
-//var speakerWorker = builder.AddProject<Projects.SpeakerService_Worker>("speakerworker")
-//    .WithEnvironment("RabbitMQ__Host", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
-//    .WithEnvironment("RabbitMQ__Port", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Port))
-//    .WithEnvironment("RabbitMQ__VirtualHost", "/")
-//    .WithEnvironment("RabbitMQ__Username", rabbitMQUsername)
-//    .WithEnvironment("RabbitMQ__Password", rabbitMQPassword)
-//    .WithEnvironment("RecordingGrpcService__Address", recordingGrpc.GetEndpoint("http"))
-//    .WithEnvironment("Azure__StorageConnectionString", blobs)
-//    .WithEnvironment("DiarizationGrpcService__ApiKey", diarizationGrpcApiKey)
-//    .WithEnvironment("DiarizationGrpcService__StorageEndpoint",
-//        ReferenceExpression.Create($"{storageTunnel.GetEndpoint(storage, "blob")}/devstoreaccount1/"))
-//    .WaitFor(rabbitmq)
-//    .WaitFor(recordingGrpc)
-//    .WaitFor(blobs)
-//    .WaitFor(storageTunnel);
+var speakerWorker = builder.AddProject<Projects.SpeakerService_Worker>("speakerworker")
+    .WithEnvironment("RabbitMQ__Host", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
+    .WithEnvironment("RabbitMQ__Port", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Port))
+    .WithEnvironment("RabbitMQ__VirtualHost", "/")
+    .WithEnvironment("RabbitMQ__Username", rabbitMQUsername)
+    .WithEnvironment("RabbitMQ__Password", rabbitMQPassword)
+    .WithEnvironment("RecordingGrpcService__Address", recordingGrpc.GetEndpoint("http"))
+    .WithEnvironment("Azure__StorageConnectionString", blobs)
+    .WithEnvironment("DiarizationGrpcService__StorageEndpoint",
+        ReferenceExpression.Create($"{storageTunnel.GetEndpoint(storage, "blob")}/devstoreaccount1/"))
+    .WaitFor(rabbitmq)
+    .WaitFor(recordingGrpc)
+    .WaitFor(blobs)
+    .WaitFor(storageTunnel);
 
 var wavConversionWorker = builder.AddProject<Projects.TranscriptService_Worker>("transcriptworker")
     .WithEnvironment("RabbitMQ__Host", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
@@ -99,8 +102,8 @@ var wavConversionWorker = builder.AddProject<Projects.TranscriptService_Worker>(
     .WaitFor(recordingGrpc)
     .WaitFor(blobs)
     .WaitFor(speechTranscriptWorker)
-    .WaitFor(physicianWorker);
-    //.WaitFor(speakerWorker);
+    .WaitFor(physicianWorker)
+    .WaitFor(speakerWorker);
 
 var voiceCaptureApi = builder.AddProject<Projects.VoiceCaptureService_Api>("voicecaptureservice")
     .WithEnvironment("RabbitMQ__Host", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
@@ -122,7 +125,9 @@ var authApi = builder.AddProject<Projects.AuthService_Api>("authservice")
 
 var apiGateway = builder.AddProject<Projects.Gateway_Api>("apigateway")
     .WithReference(authApi)
+    .WithReference(recordingApi)
     .WaitFor(authApi)
+    .WaitFor(recordingApi)
     .WithExternalHttpEndpoints();
 
 builder.Build().Run();
