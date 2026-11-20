@@ -87,7 +87,7 @@ var speakerWorker = builder.AddProject<Projects.SpeakerService_Worker>("speakerw
     .WithEnvironment("RabbitMQ__Password", rabbitMQPassword)
     .WithEnvironment("RecordingGrpcService__Address", recordingGrpc.GetEndpoint("http"))
     .WithEnvironment("Azure__StorageConnectionString", blobs)
-    .WithEnvironment("DiarizationGrpcService__StorageEndpoint",
+    .WithEnvironment("Azure__StorageEndpoint",
         ReferenceExpression.Create($"{storageTunnel.GetEndpoint(storage, "blob")}/devstoreaccount1/"))
     .WaitFor(rabbitmq)
     .WaitFor(recordingGrpc)
