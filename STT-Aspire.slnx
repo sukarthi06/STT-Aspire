@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="../ClinicalGrpcService/ClinicalGrpcService.Grpc/ClinicalGrpcService.Grpc.csproj" />
+  <Project Path="../ClinicalGrpcService/ClinicalService.Api/ClinicalService.Api.csproj" />
   <Project Path="../PhysicianNotes/PhysicianNotes.Api/PhysicianNotes.Api.csproj" />
   <Project Path="../PhysicianWorker/PhysicianWorker.Worker/PhysicianWorker.Worker.csproj" />
   <Project Path="../RecordingGrpcService/RecordingGrpcService.Grpc/RecordingGrpcService.Grpc.csproj" />

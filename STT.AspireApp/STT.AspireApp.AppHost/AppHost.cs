@@ -40,6 +40,10 @@ var clinicalGrpc = builder.AddProject<Projects.ClinicalGrpcService_Grpc>("clinic
     .WithReference(clinicalDocumentationDb)
     .WaitFor(clinicalDocumentationDb);
 
+var clinicalApi = builder.AddProject<Projects.ClinicalService_Api>("clinicalapi")
+    .WithReference(clinicalDocumentationDb)
+    .WaitFor(clinicalGrpc);
+
 var physicianNotesOpenAiApiKey = builder.AddParameter("physiciannotes-openai-api-key", secret: true);
 
 var physicianNotes = builder.AddProject<Projects.PhysicianNotes_Api>("physiciannotes")
@@ -126,8 +130,10 @@ var authApi = builder.AddProject<Projects.AuthService_Api>("authservice")
 var apiGateway = builder.AddProject<Projects.Gateway_Api>("apigateway")
     .WithReference(authApi)
     .WithReference(recordingApi)
+    .WithReference(clinicalApi)
     .WaitFor(authApi)
     .WaitFor(recordingApi)
+    .WaitFor(clinicalApi)
     .WithExternalHttpEndpoints();
 
 builder.Build().Run();

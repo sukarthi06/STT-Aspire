@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\ClinicalGrpcService\ClinicalGrpcService.Grpc\ClinicalGrpcService.Grpc.csproj" />
+    <ProjectReference Include="..\..\..\ClinicalGrpcService\ClinicalService.Api\ClinicalService.Api.csproj" />
     <ProjectReference Include="..\..\..\PhysicianNotes\PhysicianNotes.Api\PhysicianNotes.Api.csproj" />
     <ProjectReference Include="..\..\..\PhysicianWorker\PhysicianWorker.Worker\PhysicianWorker.Worker.csproj" />
     <ProjectReference Include="..\..\..\RecordingGrpcService\RecordingGrpcService.Grpc\RecordingGrpcService.Grpc.csproj" />
