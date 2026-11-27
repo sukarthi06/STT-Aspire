@@ -7,7 +7,7 @@ var rabbitmq = builder.AddRabbitMQ("rabbitmq", rabbitMQUsername, rabbitMQPasswor
     .WithManagementPlugin()
     .WithEndpoint("tcp", e => e.Port = 5672);
 
-var storageTunnel = builder.AddDevTunnel("storage-tunnel", tunnelId: "stt-aspire-storage")
+var storageTunnel = builder.AddDevTunnel("storage-tunnel", tunnelId: "stt-aspire-storage-dev01")
     .WithAnonymousAccess();
 
 var storage = builder.AddAzureStorage("storage")
@@ -109,6 +109,18 @@ var wavConversionWorker = builder.AddProject<Projects.TranscriptService_Worker>(
     .WaitFor(physicianWorker)
     .WaitFor(speakerWorker);
 
+var wavConverterWorker = builder.AddProject<Projects.WavConverterService_Worker>("wavconverterworker")
+    .WithEnvironment("RabbitMQ__Host", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
+    .WithEnvironment("RabbitMQ__Port", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Port))
+    .WithEnvironment("RabbitMQ__VirtualHost", "/")
+    .WithEnvironment("RabbitMQ__Username", rabbitMQUsername)
+    .WithEnvironment("RabbitMQ__Password", rabbitMQPassword)
+    .WithEnvironment("RecordingGrpcService__Address", recordingGrpc.GetEndpoint("http"))
+    .WithEnvironment("Azure__StorageConnectionString", blobs)
+    .WaitFor(rabbitmq)
+    .WaitFor(recordingGrpc)
+    .WaitFor(blobs);
+
 var voiceCaptureApi = builder.AddProject<Projects.VoiceCaptureService_Api>("voicecaptureservice")
     .WithEnvironment("RabbitMQ__Host", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Host))
     .WithEnvironment("RabbitMQ__Port", rabbitmq.Resource.PrimaryEndpoint.Property(EndpointProperty.Port))
@@ -120,7 +132,8 @@ var voiceCaptureApi = builder.AddProject<Projects.VoiceCaptureService_Api>("voic
     .WaitFor(rabbitmq)
     .WaitFor(recordingGrpc)
     .WaitFor(blobs)
-    .WaitFor(wavConversionWorker);
+    .WaitFor(wavConversionWorker)
+    .WaitFor(wavConverterWorker);
 
 var authApi = builder.AddProject<Projects.AuthService_Api>("authservice")
     .WithReference(authDb)
@@ -131,9 +144,11 @@ var apiGateway = builder.AddProject<Projects.Gateway_Api>("apigateway")
     .WithReference(authApi)
     .WithReference(recordingApi)
     .WithReference(clinicalApi)
+    .WithReference(voiceCaptureApi)
     .WaitFor(authApi)
     .WaitFor(recordingApi)
     .WaitFor(clinicalApi)
+    .WaitFor(voiceCaptureApi)
     .WithExternalHttpEndpoints();
 
 builder.Build().Run();

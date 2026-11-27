@@ -29,6 +29,7 @@
     <ProjectReference Include="..\..\..\STT-AuthService\AuthService.Api\AuthService.Api.csproj" />
     <ProjectReference Include="..\..\..\TranscriptService\TranscriptService.Worker\TranscriptService.Worker.csproj" />
     <ProjectReference Include="..\..\..\VoiceCaptureService\VoiceCaptureService.Api\VoiceCaptureService.Api.csproj" />
+    <ProjectReference Include="..\..\..\WavConverterService\WavConverterService.Worker\WavConverterService.Worker.csproj" />
   </ItemGroup>
 
 </Project>
