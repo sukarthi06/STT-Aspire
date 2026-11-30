@@ -9,6 +9,7 @@
   <Project Path="../SpeechTranscriptService/SpeechTranscriptService.Worker/SpeechTranscriptService.Worker.csproj" />
   <Project Path="../STT-ApiGateway/Gateway.Api/Gateway.Api.csproj" />
   <Project Path="../STT-AuthService/AuthService.Api/AuthService.Api.csproj" />
+  <Project Path="../STT-CompositionService/CompositionService.Api/CompositionService.Api.csproj" />
   <Project Path="../TranscriptService/TranscriptService.Worker/TranscriptService.Worker.csproj" />
   <Project Path="../VoiceCaptureService/VoiceCaptureService.Api/VoiceCaptureService.Api.csproj" />
   <Project Path="../WavConverterService/WavConverterService.Worker/WavConverterService.Worker.csproj" />

@@ -20,7 +20,8 @@ var blobs = storage.AddBlobs("blobs");
 storageTunnel.WithReference(storage.GetEndpoint("blob"));
 
 var postgres = builder.AddPostgres("postgres")
-    .WithDataVolume();
+    .WithDataVolume()
+    .WithHostPort(5434);
 
 var recordingDb = postgres.AddDatabase("RecordingDb");
 var clinicalDocumentationDb = postgres.AddDatabase("ClinicalDocumentationDb");
@@ -140,15 +141,23 @@ var authApi = builder.AddProject<Projects.AuthService_Api>("authservice")
     .WaitFor(authDb)
     .WaitFor(voiceCaptureApi);
 
+var compositionService = builder.AddProject<Projects.CompositionService_Api>("compositionservice")
+    .WithEnvironment("RecordingGrpcService__Address", recordingGrpc.GetEndpoint("http"))
+    .WithEnvironment("ClinicalGrpcService__Address", clinicalGrpc.GetEndpoint("http"))
+    .WaitFor(recordingGrpc)
+    .WaitFor(clinicalGrpc);
+
 var apiGateway = builder.AddProject<Projects.Gateway_Api>("apigateway")
     .WithReference(authApi)
     .WithReference(recordingApi)
     .WithReference(clinicalApi)
     .WithReference(voiceCaptureApi)
+    .WithReference(compositionService)
     .WaitFor(authApi)
     .WaitFor(recordingApi)
     .WaitFor(clinicalApi)
     .WaitFor(voiceCaptureApi)
+    .WaitFor(compositionService)
     .WithExternalHttpEndpoints();
 
 builder.Build().Run();

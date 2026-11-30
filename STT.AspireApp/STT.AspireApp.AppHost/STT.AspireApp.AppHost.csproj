@@ -27,6 +27,7 @@
     <ProjectReference Include="..\..\..\SpeechTranscriptService\SpeechTranscriptService.Worker\SpeechTranscriptService.Worker.csproj" />
     <ProjectReference Include="..\..\..\STT-ApiGateway\Gateway.Api\Gateway.Api.csproj" />
     <ProjectReference Include="..\..\..\STT-AuthService\AuthService.Api\AuthService.Api.csproj" />
+    <ProjectReference Include="..\..\..\STT-CompositionService\CompositionService.Api\CompositionService.Api.csproj" />
     <ProjectReference Include="..\..\..\TranscriptService\TranscriptService.Worker\TranscriptService.Worker.csproj" />
     <ProjectReference Include="..\..\..\VoiceCaptureService\VoiceCaptureService.Api\VoiceCaptureService.Api.csproj" />
     <ProjectReference Include="..\..\..\WavConverterService\WavConverterService.Worker\WavConverterService.Worker.csproj" />
